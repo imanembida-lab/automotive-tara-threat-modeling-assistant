@@ -1,0 +1,3 @@
+[runner]
+# Disable Streamlit magic so bare expressions never appear in the UI.
+magicEnabled = false

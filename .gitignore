@@ -1,0 +1,28 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache/build files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+
+# Local/generated application outputs
+outputs/*
+!outputs/.gitkeep
+*.log
+
+# Streamlit secrets should never be committed
+.streamlit/secrets.toml
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

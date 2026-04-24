@@ -1,0 +1,82 @@
+[
+  {
+    "attack_id": "ATK-CAN-DOS-001",
+    "name": "CAN Bus Flooding",
+    "attack_surface": "CAN Bus",
+    "stride": ["Denial of Service"],
+    "keywords": ["blocked", "delayed", "overloaded", "flood", "availability", "bus", "periodicity"],
+    "description": "An attacker floods the CAN bus with many frames, causing legitimate messages to be delayed or lost.",
+    "entry_points": ["OBD-II Port", "Compromised ECU", "Gateway ECU"],
+    "attack_path": ["External Attacker", "OBD-II Port", "CAN Bus", "Target ECU"]
+  },
+  {
+    "attack_id": "ATK-CAN-INJ-001",
+    "name": "CAN Message Injection",
+    "attack_surface": "CAN Bus",
+    "stride": ["Tampering"],
+    "keywords": ["false message", "fake message", "injection", "modify", "control command", "accepted as real"],
+    "description": "An attacker injects malicious CAN frames that are accepted by ECUs as legitimate.",
+    "entry_points": ["OBD-II Port", "Compromised ECU"],
+    "attack_path": ["External Attacker", "OBD-II Port", "CAN Bus", "ECU"]
+  },
+  {
+    "attack_id": "ATK-CAN-SPOOF-001",
+    "name": "ECU Spoofing / Masquerade",
+    "attack_surface": "ECU Identity",
+    "stride": ["Spoofing"],
+    "keywords": ["impersonate", "masquerade", "pretend", "same identifier", "legitimate ecu", "spoof"],
+    "description": "An attacker impersonates a legitimate ECU by sending frames with expected CAN identifiers.",
+    "entry_points": ["Compromised ECU", "OBD-II Port"],
+    "attack_path": ["Attacker Node", "CAN Bus", "Victim ECU"]
+  },
+  {
+    "attack_id": "ATK-CAN-REPLAY-001",
+    "name": "CAN Replay Attack",
+    "attack_surface": "CAN Bus",
+    "stride": ["Tampering"],
+    "keywords": ["replay", "freshness", "old message", "repeated", "timing"],
+    "description": "An attacker replays previously valid CAN messages at a later time.",
+    "entry_points": ["OBD-II Port", "Compromised ECU"],
+    "attack_path": ["Sniff CAN Traffic", "Store Valid Frames", "Replay Frames", "Target ECU"]
+  },
+  {
+    "attack_id": "ATK-DIAG-001",
+    "name": "Unauthorized Diagnostic Access",
+    "attack_surface": "OBD-II / Diagnostics",
+    "stride": ["Elevation of Privilege", "Tampering"],
+    "keywords": ["diagnostic", "uds", "obd", "service", "session", "command", "reprogramming"],
+    "description": "An attacker abuses diagnostic services to access or modify ECU behavior.",
+    "entry_points": ["OBD-II Port", "Diagnostic Tool"],
+    "attack_path": ["External Attacker", "OBD-II Port", "Diagnostic Session", "ECU"]
+  },
+  {
+    "attack_id": "ATK-BUSOFF-001",
+    "name": "Bus-Off Abuse",
+    "attack_surface": "CAN Error Handling",
+    "stride": ["Denial of Service"],
+    "keywords": ["bus-off", "error passive", "error active", "fault confinement", "error frame"],
+    "description": "An attacker abuses CAN error handling to force ECUs into degraded or Bus-Off state.",
+    "entry_points": ["Compromised ECU", "Malicious CAN Node"],
+    "attack_path": ["Malicious Node", "CAN Error Frames", "Target ECU", "Bus-Off State"]
+  },
+  {
+    "attack_id": "ATK-GW-001",
+    "name": "Gateway Message Manipulation",
+    "attack_surface": "Gateway ECU",
+    "stride": ["Tampering", "Denial of Service"],
+    "keywords": ["gateway", "forwarded", "routing", "filtering", "modify", "block"],
+    "description": "An attacker manipulates, blocks, or injects messages passing through the gateway.",
+    "entry_points": ["Gateway ECU", "Compromised Domain"],
+    "attack_path": ["Attacker", "Gateway ECU", "CAN Domain", "Target ECU"]
+  },
+  {
+    "attack_id": "ATK-INFO-001",
+    "name": "CAN Traffic Sniffing",
+    "attack_surface": "CAN Bus",
+    "stride": ["Information Disclosure"],
+    "keywords": ["read", "leak", "confidentiality", "disclosure", "sniff", "observe", "diagnostic data"],
+    "description": "An attacker observes CAN or diagnostic traffic to extract sensitive vehicle information.",
+    "entry_points": ["OBD-II Port", "Compromised ECU"],
+    "attack_path": ["Attacker", "OBD-II Port", "CAN Bus", "Captured Data"]
+  }
+]
